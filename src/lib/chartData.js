@@ -41,7 +41,7 @@ export function buildTicks(maxAbs) {
 }
 
 export function formatCompactTick(label) {
-  return label.replace(/^TH\s*/, '')
+  return label.replace(/^TH\s*/, '').replace('Master', 'M')
 }
 
 export function buildTrendPoints(entries, dates, group) {

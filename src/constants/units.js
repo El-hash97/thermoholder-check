@@ -14,6 +14,7 @@ export const UNITS = [
   { id: 'TH13',     label: 'TH 13',     type: 'Manual' },
   { id: 'TH14',     label: 'TH 14',     type: 'Digital' },
   { id: 'TH15',     label: 'TH 15',     type: 'Digital' },
+  { id: 'TH16',     label: 'TH 16',     type: 'Manual' },
   { id: 'TH_Master', label: 'TH Master', type: 'Manual' },
 ]
 

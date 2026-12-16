@@ -1,5 +1,5 @@
 // Static isometric geometry for the Overview figure: a two-tier QC cart carrying
-// the 16 thermoholders. Built once at module load; React only places it.
+// every thermoholder. Built once at module load; React only places it.
 import * as k from './iso/iso-kit.mjs'
 import * as G from './iso/lathe.mjs'
 import { UNITS } from '../../constants/units.js'
@@ -11,24 +11,26 @@ export const HEIGHT = 380
 const PITCH = 34
 const FRONT = { cy: 0, z: 40 }
 const BACK = { cy: -32, z: 66 }
-const DECK = { x: -152, y: -58, w: 316, d: 80, r: 4 }
+const DECK = { x: -169, y: -58, w: 350, d: 80, r: 4 }
 const DECK_Z = 16
 const DECK_H = 4
 const DECK_TOP = DECK_Z + DECK_H
-const BAR_X = [-148, 148]
+const BAR_X = [-165, 165]
 const LIFT = 7
 
-// Back tier left to right: TH9–TH13, MASTER, TH14–TH15. Front tier: TH1–TH8.
-const BACK_IDS = ['TH9', 'TH10', 'TH11', 'TH12', 'TH13', 'TH_Master', 'TH14', 'TH15']
+// Nine slots per tier. Back tier left to right: TH9–TH13, MASTER, TH14–TH16.
+// Front tier: TH1–TH8, last slot spare.
+const BACK_IDS = ['TH9', 'TH10', 'TH11', 'TH12', 'TH13', 'TH_Master', 'TH14', 'TH15', 'TH16']
 const FRONT_IDS = ['TH1', 'TH2', 'TH3', 'TH4', 'TH5', 'TH6', 'TH7', 'TH8']
-const slotX = (i) => -119 + i * PITCH
+const SLOTS = 9
+const slotX = (i) => (i - (SLOTS - 1) / 2) * PITCH
 
 const P = k.fitProjection(
   [
     ...k.boxCorners(DECK, 0, DECK_TOP),
     [BAR_X[0], BACK.cy - 9, BACK.z + 32 + LIFT],
     [BAR_X[1] + 6, -50, 96],
-    [slotX(7) + 15, BACK.cy - 9, BACK.z + 32 + LIFT],
+    [slotX(SLOTS - 1) + 15, BACK.cy - 9, BACK.z + 32 + LIFT],
   ],
   WIDTH,
   HEIGHT,
@@ -92,7 +94,7 @@ function tier({ cy, z }) {
   }
   out.push(S(k.slabOf(bar, z - 4, 4, P, 2, 0.4), { tone: 'mid' }))
   const bolts = []
-  for (let i = 0; i < 8; i++) bolts.push(at([slotX(i) - 11, cy - 5, z]), at([slotX(i) + 11, cy - 5, z]))
+  for (let i = 0; i < SLOTS; i++) bolts.push(at([slotX(i) - 11, cy - 5, z]), at([slotX(i) + 11, cy - 5, z]))
   out.push(D(bolts, { size: 0.42 }))
   return out.join('')
 }

@@ -146,7 +146,7 @@ export default function OverviewView({ data }) {
         <div className="iso-plate rounded-xl overflow-hidden">
           <div className="iso-plate-corners" aria-hidden="true">
             <span className="iso-plate-corner" data-corner="fig">Fig 1</span>
-            <span className="iso-plate-corner" data-corner="title">QC cart · 16 thermoholders</span>
+            <span className="iso-plate-corner" data-corner="title">QC cart · {ALL.length} thermoholders</span>
             <span className="iso-plate-corner" data-corner="hint">Tap a holder for detail</span>
             <span className="iso-plate-corner" data-corner="readout">
               {focus.label} · {focusReading.text}{/^\d+$/.test(focusReading.text) ? ' °C' : ''}
@@ -157,7 +157,7 @@ export default function OverviewView({ data }) {
               className="iso-svg"
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="group"
-              aria-label={`QC cart with 16 thermoholders reading the quick checker at ${ref} °C${entry ? ` for ${displayDate(date)}, ${group} group` : ', no entry selected'}.`}
+              aria-label={`QC cart with ${ALL.length} thermoholders reading the quick checker at ${ref} °C${entry ? ` for ${displayDate(date)}, ${group} group` : ', no entry selected'}.`}
             >
               <g dangerouslySetInnerHTML={html(LAYERS.base)} />
               {BACK_HOLDERS.map(h => <Holder key={h.id} {...holderProps(h)} />)}
